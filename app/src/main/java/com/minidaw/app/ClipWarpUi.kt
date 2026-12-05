@@ -235,7 +235,7 @@ private fun ClipParamsRow(ui: UiState, t: TrackUi, s: Int, clip: ClipUi) {
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
             if (clip.type == 1) {
                 Text("WARP", color = Pal.orange, fontSize = 10.sp)
-                Chooser(Names.warp.mapIndexed { k, n -> if (k == 2) "Beats (WSOLA)" else if (k == 3) "Tones (WSOLA)" else n }, g(Native.C_WARP).toInt(), { ui.setClip(t, s, Native.C_WARP, it.toFloat()); if (it == 2) Native.detectTransients(t, s, 0.5f) })
+                Chooser(Names.warp.mapIndexed { k, n -> if (k == 2) "Beats (WSOLA)" else if (k == 3) "Tones (WSOLA)" else n }, g(Native.C_WARP).toInt(), { ui.setClip(t, s, Native.C_WARP, it.toFloat()); if (it == 2) Native.detectTransients(t.id, s, 0.5f) })
                 ParamRow("Source BPM", ((g(Native.C_BPM) - 40f) / 200f).coerceIn(0f, 1f), String.format("%.1f", g(Native.C_BPM)), { ui.setClip(t, s, Native.C_BPM, 40f + it * 200f) }, Pal.orange)
                 ParamRow("Start", (g(Native.C_START) / 16f).coerceIn(0f, 1f), String.format("%.2f", g(Native.C_START)), { ui.setClip(t, s, Native.C_START, (it * 16f * 4).roundToInt() / 4f) })
                 Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
